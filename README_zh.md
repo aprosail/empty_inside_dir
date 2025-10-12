@@ -7,13 +7,16 @@
 
 ## 使用方法
 
+参数签名是 `impl AsRef<Path>`，
+这意味着它可以接受任何实现了 `AsRef<Path>` 的类型，
+例如 `&Path`、`PathBuf`、`String`、`&str` 等。
+
 ```rust
 use empty_inside_dir::empty_dir;
-use std::path::Path;
 
 fn main() -> Result<(), std::io::Error> {
-    let path = Path::new("./example_directory");
-    empty_dir(path)?;
+    ...
+    empty_dir("xxx")?;
     Ok(())
 }
 ```

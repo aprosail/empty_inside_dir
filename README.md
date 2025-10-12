@@ -8,13 +8,17 @@ This is a simple and lightweight library with minimal functions.
 
 ## Usage
 
+The parameter's signature is `impl AsRef<Path>`,
+which means it can accept any type that implements `AsRef<Path>`,
+such as `&Path`, `PathBuf`, `String`, `&str`, etc.
+
 ```rust
 use empty_inside_dir::empty_dir;
 use std::path::Path;
 
 fn main() -> Result<(), std::io::Error> {
-    let path = Path::new("./example_directory");
-    empty_dir(path)?;
+    ...
+    empty_dir("xxx")?;
     Ok(())
 }
 ```

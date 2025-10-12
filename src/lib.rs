@@ -5,7 +5,8 @@ use std::path::Path;
 /// 1. When the path is not a directory, it will return `Err`.
 /// 2. When the path not exist, nothing will happen, it will return `Ok`.
 /// 3. Only when the path is an existing directory, it will empty inside.
-pub fn empty_dir(path: &Path) -> Result<(), std::io::Error> {
+pub fn empty_dir(path: impl AsRef<Path>) -> Result<(), std::io::Error> {
+    let path = path.as_ref();
     if !path.exists() {
         return Ok(());
     } else if !path.is_dir() {
@@ -79,6 +80,48 @@ pub mod test {
         File::create(temp_dir.path().join("root_file.txt")).unwrap();
 
         assert!(empty_dir(temp_dir.path()).is_ok());
+        assert!(temp_dir.path().exists());
+        assert!(temp_dir.path().is_dir());
+        assert!(fs::read_dir(temp_dir.path()).unwrap().count() == 0);
+    }
+
+    #[test]
+    fn with_path_buf() {
+        let temp_dir = tempdir().unwrap();
+        let path_buf = temp_dir.path().to_path_buf();
+
+        File::create(temp_dir.path().join("file1.txt")).unwrap();
+        File::create(temp_dir.path().join("file2.txt")).unwrap();
+
+        assert!(empty_dir(path_buf).is_ok());
+        assert!(temp_dir.path().exists());
+        assert!(temp_dir.path().is_dir());
+        assert!(fs::read_dir(temp_dir.path()).unwrap().count() == 0);
+    }
+
+    #[test]
+    fn with_string() {
+        let temp_dir = tempdir().unwrap();
+        let path_string = temp_dir.path().to_string_lossy().to_string();
+
+        File::create(temp_dir.path().join("file1.txt")).unwrap();
+        File::create(temp_dir.path().join("file2.txt")).unwrap();
+
+        assert!(empty_dir(path_string).is_ok());
+        assert!(temp_dir.path().exists());
+        assert!(temp_dir.path().is_dir());
+        assert!(fs::read_dir(temp_dir.path()).unwrap().count() == 0);
+    }
+
+    #[test]
+    fn with_str() {
+        let temp_dir = tempdir().unwrap();
+        let path_str = temp_dir.path().to_str().unwrap();
+
+        File::create(temp_dir.path().join("file1.txt")).unwrap();
+        File::create(temp_dir.path().join("file2.txt")).unwrap();
+
+        assert!(empty_dir(path_str).is_ok());
         assert!(temp_dir.path().exists());
         assert!(temp_dir.path().is_dir());
         assert!(fs::read_dir(temp_dir.path()).unwrap().count() == 0);
