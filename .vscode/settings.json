@@ -1,0 +1,28 @@
+{
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "editor.tabSize": 2,
+  "editor.rulers": [80, 100],
+
+  // Format on save (require recommended extensions).
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": { "source.organizeImports": "always" },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[toml]": { "editor.defaultFormatter": "tamasfe.even-better-toml" },
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.tabSize": 4
+  },
+
+  // File nesting patterns (enable as you wish).
+  // "explorer.fileNesting.enabled": true,
+  // "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "cargo.toml": "cargo.lock",
+    "readme.md": "license, changelog.md"
+  },
+
+  // Code spell checker (require recommended extensions).
+  "cSpell.ignorePaths": ["target", "Cargo.lock"],
+  "cSpell.words": ["esbenp", "tamasfe"]
+}
