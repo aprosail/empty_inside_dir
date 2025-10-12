@@ -19,7 +19,7 @@
   // "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
     "cargo.toml": "cargo.lock",
-    "readme.md": "license, changelog.md"
+    "readme.md": "license, changelog.md, readme_zh.md"
   },
 
   // Code spell checker (require recommended extensions).
