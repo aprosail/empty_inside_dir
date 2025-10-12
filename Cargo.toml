@@ -1,5 +1,7 @@
 [package]
 name = "empty_inside_dir"
+description = "Empty the contents of a directory without deleting itself."
+repository = "https://github.com/aprosail/empty_inside_dir"
 version = "1.0.0"
 edition = "2024"
 license = "Apache-2.0"
